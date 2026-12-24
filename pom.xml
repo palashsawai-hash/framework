@@ -3,26 +3,47 @@
   <groupId>SELENIUM-CODING</groupId>
   <artifactId>SELENIUM-CODING</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <!-- Compiler and Surefire Plugin-->
+  
+  
+  
+  <!-- Compiler and Surefire Plugin version using properties tag-->
   <properties>
-    <maven.compiler.release>25</maven.compiler.release>
+    <maven.compiler.release>3.16.0</maven.compiler.release>
     <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 </properties>
 
+
 <build>
     <plugins>
+    <!--Plugin to run the Test from the command prompt using maven command-->
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-compiler-plugin</artifactId>
-            <version>3.14.0</version>
+            <version>${maven.compiler.release}</version>
         </plugin>
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <version>${maven-surefire-plugin.version}</version>
         </plugin>
-    </plugins>
+    <!--Plugin to clean the test-output folder when mvn clean is used-->
+    <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-clean-plugin</artifactId>
+    <version>3.4.0</version>
+
+    <configuration>
+        <filesets>
+            <fileset>
+                <directory>test-output</directory>
+            </fileset>
+        </filesets>
+    </configuration>
+
+</plugin>
+</plugins>
 </build>
+
 
 
   
@@ -39,6 +60,17 @@
 	    <artifactId>selenium-java</artifactId>
 	    <version>4.55.0</version>
   </dependency>  
+<!-- POI Dependency for Reading Excel-->
+<dependency>
+    <groupId>org.apache.poi</groupId>
+    <artifactId>poi</artifactId>
+    <version>6.0.1</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.poi</groupId>
+    <artifactId>poi-ooxml</artifactId>
+    <version>6.0.1</version>
+</dependency>
 	  
   </dependencies>
   

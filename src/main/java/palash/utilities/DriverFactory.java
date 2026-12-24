@@ -9,34 +9,41 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 public class DriverFactory {
 
 	private static final ThreadLocal<WebDriver> DRIVER=new ThreadLocal<>();
-
-	public static void init(String browser)
+	//Always keep it private 
+	protected static WebDriver driver;
+	public static void init()
 	{
-		WebDriver driver;
-		
-		switch(browser.toLowerCase())
+		driver = null;
+		String browser=ConfigurationRead.receiveProperty("browser");
+		switch(browser)
 		{
 		case "Firefox" : driver= new FirefoxDriver();
 						 break;
 		
 		case "Edge"	   : driver = new EdgeDriver();
+						 break;
 		
-		
-		default			: ChromeOptions options=new ChromeOptions();
+		case "Chrome"	: ChromeOptions options=new ChromeOptions();
 							options.addArguments("--start-maximized", "--incognito");
 							driver=new ChromeDriver(options);
-							DRIVER.set(driver);
+							
+							break;
+		
+		default : System.out.println("Please provide a valid browser name");
+							
 		}
 		
-	}
-	
-	public static WebDriver getDriver(WebDriver driver)
-	{
-		return DRIVER.get();
+		DRIVER.set(driver);
+		
 		
 	}
 	
-	public static void tearDown(WebDriver driver)
+	public static WebDriver getDriver()
+	{	if(DRIVER.get()==null)init();
+		return DRIVER.get();
+	}
+	
+	public static void tearDown()
 	{
 		if(DRIVER.get()!=null)
 		{

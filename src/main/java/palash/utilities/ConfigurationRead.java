@@ -21,7 +21,7 @@ public class ConfigurationRead {
 		}
 	}
 	
-	public static String getKey(String keyVal) {
+	public static String receiveProperty(String keyVal) {
 		String cmd = property.getProperty(keyVal);
 		return (cmd != null) ? cmd : property.getProperty(keyVal);
 	}
