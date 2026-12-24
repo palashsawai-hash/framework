@@ -1,6 +1,0 @@
-palash\page\objects\BasePage.class
-palash\utilities\ConfigurationRead.class
-palash\utilities\ExcelUtilty.class
-palash\utilities\DriverFactory.class
-palash\page\objects\HomePage.class
-palash\utilities\ScreenshotUtility.class
