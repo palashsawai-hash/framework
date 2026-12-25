@@ -1,4 +1,4 @@
-package palash.base;
+package palash.baseTest;
 
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;

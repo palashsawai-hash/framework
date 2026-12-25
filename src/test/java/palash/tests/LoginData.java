@@ -4,7 +4,7 @@ import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import palash.base.BaseTest;
+import palash.baseTest.BaseTest;
 import palash.utilities.DriverFactory;
 //@Listeners(palash.listeners.ScreenshotListener.class)
 public class LoginData extends BaseTest{

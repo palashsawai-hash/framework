@@ -1,5 +1,5 @@
 package palash.tests;
 
-public class HomeTest {
+public class HomeTest{
 
 }

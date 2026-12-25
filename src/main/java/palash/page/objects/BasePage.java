@@ -8,11 +8,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import palash.base.BaseTest;
 
 
-
-public class BasePage extends BaseTest{
+public class BasePage {
 	
 	protected WebDriver driver;
 	protected WebDriverWait wait;
